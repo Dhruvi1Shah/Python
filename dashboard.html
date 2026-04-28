@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block body_data %} data-page="dashboard"{% endblock %}
+{% block content %}
+
+<div class="welcome-header">
+    <h2>Welcome, {{user}}! 🎯</h2>
+    <p>Get AI-powered insights to elevate your resume and career</p>
+</div>
+
+<div class="card">
+    <h3>📄 Resume Analyzer</h3>
+    <p style="color: var(--text-secondary); margin-bottom: 20px;">Paste your resume or upload a file to get AI-powered analysis</p>
+
+    <form method="POST" enctype="multipart/form-data">
+        <textarea name="resume" placeholder="Paste your resume here (optional)..."></textarea>
+        <p style="font-size: 14px; color: var(--text-secondary); margin: 16px 0 8px;">OR Upload File:</p>
+        <input type="file" name="file">
+        <input type="text" name="role" placeholder="What role do you want? (e.g: Backend Developer, Data Scientist)" required>
+        <button type="submit">🚀 Analyze Resume</button>
+    </form>
+</div>
+
+{% if result %}
+<div class="result-section">
+    {% if result.error %}
+    <p class="error-message">❌ Error: {{result.error}}</p>
+    {% else %}
+
+    <h3>✅ Your Current Skills</h3>
+    <ul>
+        {% for s in result.get("skills",[])%}
+        <li>{{s}}</li>
+        {% endfor %}
+    </ul>
+
+    <h3>📚 Missing Skills to Learn</h3>
+    <ul>
+        {% for s in result.get("missing_skills",[])%}
+        <li>{{s}}</li>
+        {% endfor %}
+    </ul>
+
+    <h3>🗺️ Your Learning Roadmap</h3>
+    <ul>
+        {% for s in result.get("roadmap",[]) %}
+        <li>{{s}}</li>
+        {% endfor %}
+    </ul>
+
+    <h3>💬 Potential Interview Questions</h3>
+    <ul>
+        {% for s in result.get("interview_questions",[])%}
+        <li>{{s}}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+</div>
+{% endif %}
+
+{% endblock %}

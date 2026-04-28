@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block body_data %} data-page="login"{% endblock %}
+{% block content %}
+
+<div class="auth-container">
+    <div class="auth-card">
+        <h2>Welcome Back</h2>
+        <p class="sub-text">
+            Login to unlock your career insights and optimization tools
+        </p>
+        <form method="POST">
+            <input type="email" name="email" placeholder="Enter your email" required>
+            <input type="password" name="password" placeholder="Enter your password" required>
+            <button type="submit">Login</button>
+        </form>
+         <p class="switch-auth">
+            Don't have an account? <a href="/signup">Sign Up</a>
+         </p>
+         <p class="switch-auth">
+            <a href="/forgot_password">Forgot Password?</a>
+         </p>
+    </div>
+</div>
+
+{% endblock %}

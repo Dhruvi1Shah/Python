@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block body_data %} data-page="history"{% endblock %}
+{% block content %}
+
+<div class="welcome-header">
+    <h2>Your Analysis History 📚</h2>
+    <p>Review all your past resume analyses and progress</p>
+</div>
+
+{% if reports %}
+    {% for r in reports %}
+    <div class="card">
+        <h3>📋 Analysis Report</h3>
+        
+        <p><strong>Resume Preview:</strong></p>
+        <p style="font-style: italic; color: var(--text-secondary);">{{ r.resume_text[:200] }}...</p>
+
+        <hr style="margin: 20px 0; border: none; border-top: 1px solid var(--border-color);">
+
+        <h4>✅ Your Skills</h4>
+        <ul>
+            {% for s in r.result.get("skills", []) %}
+            <li>{{ s }}</li>
+            {% endfor %}
+        </ul>
+
+        <h4>📚 Skills to Learn</h4>
+        <ul>
+            {% for s in r.result.get("missing_skills", []) %}
+            <li>{{ s }}</li>
+            {% endfor %}
+        </ul>
+
+        <h4>🗺️ Learning Roadmap</h4>
+        <ul>
+            {% for s in r.result.get("roadmap", []) %}
+            <li>{{ s }}</li>
+            {% endfor %}
+        </ul>
+
+        <h4>💬 Interview Prep</h4>
+        <ul>
+            {% for s in r.result.get("interview_questions", []) %}
+            <li>{{ s }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="card" style="text-align: center; padding: 60px 20px;">
+        <h3 style="color: var(--text-light);">📭 No Analysis History Yet</h3>
+        <p style="color: var(--text-secondary); margin-top: 16px;">Start by analyzing your resume in the Dashboard to see your history here.</p>
+        <a href="/dashboard" style="display: inline-block; margin-top: 20px; padding: 12px 24px; background: linear-gradient(135deg, #4a90e2, #357abd); color: white; text-decoration: none; border-radius: 10px; font-weight: 600;">Go to Dashboard</a>
+    </div>
+{% endif %}
+
+{% endblock %}

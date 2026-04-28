@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>AI Career Copilot - Your AI-Powered Resume & Career Guide</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    </head>
+    <body{% block body_data %} data-page="default"{% endblock %}>
+        <header>
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <h1>AI Career Copilot</h1>
+                        <p>Smart resume insights · ATS optimization · career growth</p>
+                    </div>
+                </div>
+                <nav>
+                    <a href="/dashboard">Dashboard</a>
+                    <a href="/ats_simulator">ATS Simulator</a>
+                    <a href="/history">History</a>
+                    <a href="/logout">Logout</a>
+                </nav>
+            </div>
+        </header>
+        <main class="container">
+            {% block content%} {% endblock %}
+        </main>
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h3>AI Career Copilot</h3>
+                        <p>Empowering your career journey with AI-powered resume insights and ATS optimization.</p>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="/dashboard">Dashboard</a></li>
+                            <li><a href="/ats_simulator">ATS Simulator</a></li>
+                            <li><a href="/history">History</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Support</h4>
+                        <ul>
+                            <li><a href="#about">About</a></li>
+                            <li><a href="#contact">Contact</a></li>
+                            <li><a href="#privacy">Privacy Policy</a></li>
+                            <li><a href="#terms">Terms of Service</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>© 2026 AI Career Copilot. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </body>
+</html>
